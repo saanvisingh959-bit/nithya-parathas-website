@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nithya Parathas & Foods - Authentic Punjabi homemade food, fresh parathas, thalis, meals and tiffin services.">
+<meta name="theme-color" content="#fff8e9">
+<title>Nithya Parathas & Foods | Food That Feels Like Home</title>
+
+<style>
+:root {
+  --cream:#fff8e9;
+  --light:#fffdf7;
+  --red:#861f25;
+  --maroon:#57151b;
+  --orange:#e77a24;
+  --gold:#e8b84d;
+  --green:#287344;
+  --text:#38251f;
+  --muted:#81736a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--cream);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.6
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(255,253,247,.97);
+  border-bottom:1px solid #eadcc6;padding:12px 5%;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px
+}
+.logo{font-family:Georgia,serif;color:var(--red);font-weight:bold;font-size:19px}
+.logo small{display:block;font-family:Arial;font-size:10px;color:var(--muted);letter-spacing:2px}
+nav{display:flex;gap:15px;align-items:center}
+nav a{color:var(--text);text-decoration:none;font-size:13px}
+.cart-btn,.primary{
+  background:var(--red);color:white;border:0;border-radius:25px;
+  padding:11px 17px;font-weight:bold
+}
+.cart-btn span{background:white;color:var(--red);padding:2px 7px;border-radius:20px}
+.hero{
+  padding:65px 7%;text-align:center;
+  background:linear-gradient(135deg,#fff0cb,#f8d9a1);
+  position:relative;overflow:hidden
+}
+.hero .eyebrow{color:var(--green);font-weight:bold;letter-spacing:3px;font-size:12px}
+h1,h2,h3{font-family:Georgia,serif}
+.hero h1{font-size:clamp(35px,8vw,65px);color:var(--maroon);line-height:1.1;margin:14px 0}
+.hero p{max-width:550px;margin:15px auto;color:#654c3c}
+.hero-art{font-size:65px;margin:18px}
+.secondary{
+  display:inline-block;border:2px solid var(--red);color:var(--red);
+  padding:9px 17px;border-radius:25px;text-decoration:none;margin:5px
+}
+section{padding:45px 6%;max-width:1100px;margin:auto}
+.section-title{text-align:center;color:var(--red);font-size:30px;margin:0 0 8px}
+.subtitle{text-align:center;color:var(--muted);margin:0 auto 25px;max-width:600px}
+.promise{
+  background:var(--maroon);color:white;padding:22px 6%;
+  text-align:center;font-weight:bold
+}
+.promise span{color:#ffd36d}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feature{
+  text-align:center;background:white;border:1px solid #efdfc7;
+  border-radius:15px;padding:17px 8px
+}
+.feature b{display:block;color:var(--red)}
+.feature div{font-size:25px}
+.search{
+  display:block;width:100%;padding:13px 16px;border-radius:12px;
+  border:1px solid #dfcdb4;background:white;margin:18px 0
+}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:5px 0 15px}
+.filter{
+  white-space:nowrap;border:1px solid #d8bfa1;background:white;
+  border-radius:22px;padding:8px 14px;color:var(--red)
+}
+.filter.active{background:var(--red);color:white}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.food-card{
+  background:white;border:1px solid #efdfc7;border-radius:15px;
+  overflow:hidden;display:flex;flex-direction:column
+}
+.food-visual{
+  height:105px;background:linear-gradient(135deg,#ffedc9,#f7d6a1);
+  display:grid;place-items:center;font-size:47px
+}
+.food-info{padding:12px;display:flex;flex-direction:column;flex:1}
+.food-info h3{font-size:16px;margin:0 0 5px;color:var(--maroon)}
+.food-info p{font-size:11px;color:var(--muted);margin:0 0 10px}
+.price{font-weight:bold;color:var(--green);font-size:15px;margin-top:auto}
+.add{
+  border:0;background:var(--red);color:white;border-radius:9px;
+  padding:9px;margin-top:9px;font-weight:bold
+}
+.note{
+  background:#fff0d3;border-left:4px solid var(--orange);
+  padding:13px;border-radius:8px;margin:18px 0;font-size:13px
+}
+.tiffin-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.plan{
+  background:white;border:1px solid #e8d6bb;border-radius:16px;padding:17px
+}
+.plan h3{color:var(--red);margin:0}
+.plan .amount{font-size:26px;font-weight:bold;color:var(--green)}
+.plan ul{font-size:13px;padding-left:18px}
+.plan button{width:100%;margin-top:8px}
+.about-box{
+  background:#fff0d3;border-radius:17px;padding:23px;text-align:center
+}
+details{background:white;padding:14px;margin:8px 0;border-radius:10px}
+summary{font-weight:bold;color:var(--red);cursor:pointer}
+footer{background:var(--maroon);color:#fff1da;text-align:center;padding:30px 15px}
+footer a{color:#ffd36d}
+.modal{
+  display:none;position:fixed;inset:0;background:#0009;
+  z-index:30;justify-content:center;align-items:flex-end
+}
+.modal.show{display:flex}
+.modal-box{
+  background:var(--light);width:100%;max-width:550px;max-height:90vh;
+  overflow:auto;border-radius:20px 20px 0 0;padding:22px
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.close{border:0;background:#f1e6d7;border-radius:50%;padding:8px 12px}
+.cart-line{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:8px;border-bottom:1px solid #eee;padding:12px 0;font-size:13px
+}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{border:0;background:#f4e6d4;border-radius:7px;padding:4px 9px}
+.field{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #d9c8b1;border-radius:9px;background:white}
+label{font-size:13px;font-weight:bold}
+.total{font-size:20px;color:var(--green);font-weight:bold}
+.whatsapp{background:#188b50;color:white;border:0;padding:14px;width:100%;border-radius:10px;font-weight:bold;margin-top:12px}
+.empty{text-align:center;color:var(--muted);padding:25px}
+@media(min-width:700px){
+ .menu-grid{grid-template-columns:repeat(3,1fr)}
+ .food-visual{height:140px}
+ .modal{align-items:center}
+ .modal-box{border-radius:20px}
+ .hero{padding:90px 7%}
+}
+@media(max-width:430px){
+ nav a{display:none}
+ .features{grid-template-columns:repeat(3,1fr)}
+ .feature{font-size:11px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">NITHYA <small>PARATHAS & FOODS</small></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#tiffin">Tiffin</a>
+    <a href="#contact">Contact</a>
+    <button class="cart-btn" onclick="openCart()">Cart <span id="count">0</span></button>
+  </nav>
+</header>
+
+<main>
+<div class="hero" id="home">
+  <div class="eyebrow">AUTHENTIC PUNJABI HOMEMADE FOOD</div>
+  <div class="hero-art">🫓 🥘 🌿</div>
+  <h1>Food That<br>Feels Like Home.</h1>
+  <p>Freshly prepared Punjabi and Rajasthani flavours, homemade with quality ingredients and lots of care.</p>
+  <a class="secondary" href="#menu">Explore Our Menu</a>
+  <button class="primary" onclick="openCart()">Order Now</button>
+</div>
+
+<div class="promise">🍃 Freshly prepared · Hygienic · Homemade paneer · <span>Made with love</span></div>
+
+<section>
+  <div class="features">
+    <div class="feature"><div>🫓</div><b>Fresh Parathas</b>Homemade flavours</div>
+    <div class="feature"><div>🥘</div><b>Traditional Meals</b>Comforting food</div>
+    <div class="feature"><div>🍱</div><b>Tiffin Service</b>Monthly plans</div>
+  </div>
+</section>
+
+<section id="menu">
+  <h2 class="section-title">Our Food Menu</h2>
+  <p class="subtitle">Explore our homemade favourites and add your choices to the cart.</p>
+  <input class="search" id="search" placeholder="🔍 Search for your favourite food..." oninput="renderMenu()">
+  <div class="filters" id="filters"></div>
+  <div class="menu-grid" id="menuGrid"></div>
+  <div class="note">🧡 Every paratha comes with complimentary pickle and homemade chutney. Add cheese to any paratha for ₹30 extra.</div>
+  <div class="note">📦 Parcel charges: ₹15 per parcel. Gravy and sabji availability may vary.</div>
+</section>
+
+<section id="tiffin">
+  <h2 class="section-title">Our Tiffin Specials</h2>
+  <p class="subtitle">Homemade food, served with care. Choose your monthly meal plan.</p>
+  <div class="tiffin-grid">
+    <div class="plan">
+      <h3>☀️ Lunch Tiffin</h3>
+      <div class="amount">₹3,000</div>
+      <small>Per month</small>
+      <ul>
+        <li>Daily lunch service</li>
+        <li>Eat at our hotel</li>
+        <li>Starts from 11:00 AM</li>
+      </ul>
+      <button class="add" onclick="addTiffin('Lunch Tiffin',3000)">Select Plan</button>
+    </div>
+    <div class="plan">
+      <h3>🌙 Dinner Tiffin</h3>
+      <div class="amount">₹3,300</div>
+      <small>Per month</small>
+      <ul>
+        <li>Daily dinner service</li>
+        <li>Home delivery included</li>
+        <li>Starts from 5:30–6:00 PM</li>
+      </ul>
+      <button class="add" onclick="addTiffin('Dinner Tiffin',3300)">Select Plan</button>
+    </div>
+  </div>
+  <div class="note">
+    <b>Daily menu options</b><br>
+    Gravy: Yellow Dal, Moong Dal, Toor Dal, Mixed Dal, Dal Palak, Rajma, Dal Makhani, Kadhi Pakoda, Lobiya Dal, Aloo Soya Badi, Aloo Palak, Dal Bati Churma, Khichdi and Pulao.<br><br>
+    Dry sabji: Bhindi, Mix Veg, Cabbage, Aloo Methi and Aloo Shimla Mirch.<br><br>
+    Sweets: Kheer, Sooji Halwa and Jalebi.<br>
+    <b>Contact us for today's menu and current tiffin options.</b>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Our Food Promise</h2>
+  <div class="about-box">
+    <div style="font-size:38px">❤️</div>
+    <h3>Homemade with Care</h3>
+    <p>We use homemade paneer for stuffing and sabji, prepared with pure ingredients and lots of care.</p>
+    <p>We believe good food should bring the warmth and comfort of home to every meal.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Frequently Asked Questions</h2>
+  <details><summary>How can I place an order?</summary><p>Add your favourite dishes to the cart and send your order through WhatsApp.</p></details>
+  <details><summary>Do you accept pre-orders?</summary><p>Yes! We primarily accept pre-orders. Please contact us to confirm availability.</p></details>
+  <details><summary>Are parcel charges included?</summary><p>Parcel charges are ₹15 per parcel.</p></details>
+  <details><summary>Do you offer tiffin services?</summary><p>Yes. We offer monthly lunch and dinner plans with different service arrangements.</p></details>
+  <details><summary>Are all dishes available every day?</summary><p>Some gravy and sabji options depend on daily availability. Please enquire before ordering.</p></details>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Come, Enjoy Homemade Food!</h2>
+  <p class="subtitle">For pre-orders, delivery enquiries and tiffin details, contact us.</p>
+  <div class="about-box">
+    <h3>Nithya Parathas & Foods</h3>
+    <p>📞 7026202662</p>
+    <a class="secondary" href="https://wa.me/917026202662" target="_blank">Chat with us on WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <h2>Nithya Parathas & Foods</h2>
+  <p>Food That Feels Like Home.</p>
+  <p>Authentic Punjabi Homemade Food</p>
+  <p>Pre-orders · Homemade Meals · Tiffin Services</p>
+  <p>© 2027 Nithya Parathas & Foods</p>
+</footer>
+
+<!-- CART WINDOW -->
+<div class="modal" id="cartModal" onclick="if(event.target===this)closeCart()">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h2>Your Shopping Cart 🛒</h2>
+   <button class="close" onclick="closeCart()">✕</button>
+  </div>
+  <div id="cartItems"></div>
+  <div id="cartSummary"></div>
+  <h3>Customer Details</h3>
+  <form id="orderForm">
+   <label>Your name *</label>
+   <input class="field" id="customerName" required placeholder="Enter your name">
+   <label>Mobile number *</label>
+   <input class="field" id="customerPhone" required type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
+   <label>Delivery address</label>
+   <textarea class="field" id="customerAddress" rows="2" placeholder="Enter delivery address (if applicable)"></textarea>
+   <label>Special instructions</label>
+   <textarea class="field" id="instructions" rows="2" placeholder="Any special requests?"></textarea>
+   <button class="whatsapp" type="submit">📲 Send Order on WhatsApp</button>
+  </form>
+  <p style="font-size:11px;color:#81736a">Your order is sent to the business for confirmation. No online payment is collected. Lunch tiffin customers dine at the hotel; dinner delivery is included in its monthly plan.</p>
+ </div>
+</div>
+
+<script>
+const menu = [
+ {cat:"Parathas",name:"Aloo Paratha",price:120,extra:80},
+ {cat:"Parathas",name:"Gobi Paratha",price:120,extra:80},
+ {cat:"Parathas",name:"Aloo Onion Paratha",price:130,extra:90},
+ {cat:"Parathas",name:"Mix Veg Paratha",price:130,extra:90},
+ {cat:"Parathas",name:"Paneer Paratha",price:140,extra:110},
+ {cat:"Parathas",name:"Paneer Onion Paratha",price:140,extra:110},
+ {cat:"Thalis / Meals",name:"Dal + Rice",price:120,extra:90},
+ {cat:"Thalis / Meals",name:"Chole + Rice",price:130,extra:90},
+ {cat:"Thalis / Meals",name:"Rajma + Rice",price:130,extra:90},
+ {cat:"Thalis / Meals",name:"Kadhi Pakoda + Rice",price:130,extra:90},
+ {cat:"Thalis / Meals",name:"Dal Makhani + Rice",price:130,extra:90},
+ {cat:"Thalis / Meals",name:"Dal + 1 Sabji + 2 Roti + Rice",price:130,extra:90},
+ {cat:"Thalis / Meals",name:"Dal + Paneer Bhurji + 2 Roti + Rice",price:150,extra:110},
+ {cat:"Thalis / Meals",name:"Dal + Paneer Gravy + 2 Roti + Rice",price:160,extra:110},
+ {cat:"Gravy / Sabji",name:"Paneer Bhurji",full:250,half:140},
+ {cat:"Gravy / Sabji",name:"Dal Makhani",full:220,half:90},
+ {cat:"Gravy / Sabji",name:"Dal Tadka",full:190,half:80},
+ {cat:"Gravy / Sabji",name:"Dal",full:170,half:80},
+ {cat:"Gravy / Sabji",name:"Rajma",full:180,half:80},
+ {cat:"Gravy / Sabji",name:"Chole",full:180,half:80},
+ {cat:"Gravy / Sabji",name:"Kadhi Pakoda",full:190,half:80},
+ {cat:"Gravy / Sabji",name:"Dry Sabji",full:180,half:80},
+ {cat:"Gravy / Sabji",name:"Besan Gatta Sabzi",full:230,half:120},
+ {cat:"Gravy / Sabji",name:"Lauki Kofta",full:230,half:120},
+ {cat:"Chatpata Snacks",name:"Delhi Tikki Chaat",price:90},
+ {cat:"Chatpata Snacks",name:"Veg Noodles",price:120},
+ {cat:"Chatpata Snacks",name:"Pao Bhaji",price:100},
+ {cat:"Chatpata Snacks",name:"French Fries",price:100},
+ {cat:"Chatpata Snacks",name:"Veg Roll",price:95},
+ {cat:"Chatpata Snacks",name:"Paneer Roll",price:120},
+ {cat:"Extras",name:"Tawa Roti",price:20},
+ {cat:"Extras",name:"Plain Paratha",price:50},
+ {cat:"Extras",name:"Butter",price:12},
+ {cat:"Extras",name:"Curd",price:15}
+];
+
+const icons={
+ "Parathas":"🫓","Thalis / Meals":"🍛",
+ "Gravy / Sabji":"🥘","Chatpata Snacks":"🥙","Extras":"🥣"
+};
+let category="All",cart=[];
+
+const categories=["All",...new Set(menu.map(x=>x.cat))];
+document.getElementById("filters").innerHTML=categories.map(c=>
+ `<button class="filter ${c==="All"?"active":""}" onclick="setCategory('${c}')">${c}</button>`
+).join("");
+
+function setCategory(c){
+ category=c;
+ document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.textContent===c));
+ renderMenu();
+}
+
+function renderMenu(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const list=menu.filter(x=>(category==="All"||x.cat===category)&&x.name.toLowerCase().includes(search));
+ document.getElementById("menuGrid").innerHTML=list.map(x=>{
+ let controls=x.full?
+ `<select class="field" id="portion-${menu.indexOf(x)}">
+ <option value="half">Half (250g) - ₹${x.half}</option>
+ <option value="full">Full (600g) - ₹${x.full}</option>
+ </select>`:
+ x.extra?
+ `<select class="field" id="portion-${menu.indexOf(x)}">
+ <option value="regular">Regular - ₹${x.price}</option>
+ <option value="extra">Extra on same plate - ₹${x.extra}</option>
+ </select>`:
+ `<div class="price">₹${x.price}</div>`;
+ if(x.cat==="Parathas"){
+ controls+=`<label style="font-size:11px"><input type="checkbox" id="cheese-${menu.indexOf(x)}"> Add cheese (+₹30)</label>`;
+ }
+ return `<article class="food-card">
+ <div class="food-visual">${icons[x.cat]}</div>
+ <div class="food-info">
+ <h3>${x.name}</h3>
+ <p>${x.cat==="Parathas"?"Served with complimentary pickle and homemade chutney.":x.cat==="Gravy / Sabji"?"Homemade vegetarian preparation.":x.cat==="Thalis / Meals"?"A comforting homemade meal.":"Freshly prepared vegetarian favourite."}</p>
+ ${controls}
+ <button class="add" onclick="addMenu(${menu.indexOf(x)})">+ Add to Cart</button>
+ </div></article>`;
+ }).join("")||"<p>No matching dishes found.</p>";
+}
+
+function addMenu(i){
+ const x=menu[i],portion=document.getElementById("portion-"+i);
+ let name=x.name,price=x.price;
+ if(x.full){let full=portion.value==="full";name+=full?" (Full 600g)":" (Half 250g)";price=full?x.full:x.half;}
+ else if(x.extra){let extra=portion.value==="extra";name+=extra?" (Extra paratha)":" (Regular)";price=extra?x.extra:x.price;}
+ if(x.cat==="Parathas"&&document.getElementById("cheese-"+i).checked){name+=" + Cheese";price+=30;}
+ addItem(name,price);
+}
+
+function addTiffin(name,price){addItem(name+" (Monthly Plan)",price)}
+function addItem(name,price){
+ let item=cart.find(x=>x.name===name);
+ if(item)item.qty++;
+ else cart.push({name,price,qty:1});
+ updateCart();
+ alert(name+" added to your cart!");
+}
+function updateCart(){
+ document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ renderCart();
+}
+function renderCart(){
+ let area=document.getElementById("cartItems");
+ if(!cart.length){area.innerHTML='<div class="empty">Your cart is empty. Explore the menu to add food!</div>';document.getElementById("cartSummary").innerHTML="";return;}
+ area.innerHTML=cart.map((x,i)=>`<div class="cart-line">
+ <div><b>${x.name}</b><br>₹${x.price} × ${x.qty} = ₹${x.price*x.qty}</div>
+ <div class="qty"><button onclick="changeQty(${i},-1)">−</button>${x.qty}<button onclick="changeQty(${i},1)">+</button><button onclick="removeItem(${i})">✕</button></div>
+ </div>`).join("");
+ let subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ document.getElementById("cartSummary").innerHTML=`
+ <div class="note">Subtotal: ₹${subtotal}<br>Parcel charge: ₹15 per parcel (adjustable below).</div>
+ <label>Number of parcels</label>
+ <input class="field" type="number" min="0" max="99" value="1" id="parcels" oninput="renderTotal()">
+ <div id="totalBox" class="total">Total: ₹${subtotal+15}</div>`;
+}
+function renderTotal(){
+ let sub=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ let n=Math.max(0,Math.min(99,Number(document.getElementById("parcels").value)||0));
+ document.getElementById("totalBox").textContent="Total: ₹"+(sub+n*15);
+}
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCart();}
+function removeItem(i){cart.splice(i,1);updateCart();}
+function openCart(){renderCart();document.getElementById("cartModal").classList.add("show");}
+function closeCart(){document.getElementById("cartModal").classList.remove("show");}
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(!cart.length){alert("Please add items to your cart first.");return;}
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ if(!/^[0-9]{10}$/.test(phone)){alert("Please enter a valid 10-digit mobile number.");return;}
+ const address=document.getElementById("customerAddress").value.trim();
+ const instructions=document.getElementById("instructions").value.trim();
+ const subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ const parcels=Math.max(0,Math.min(99,Number(document.getElementById("parcels")?.value)||0));
+ const total=subtotal+parcels*15;
+ let message="*NEW ORDER - NITHYA PARATHAS & FOODS*%0A%0A";
+ message+="*Customer:* "+encodeURIComponent(name)+"%0A";
+ message+="*Mobile:* "+encodeURIComponent(phone)+"%0A";
+ message+="*Address:* "+encodeURIComponent(address||"Not provided") +"%0A%0A";
+ message+="*ORDER DETAILS*%0A";
+ cart.forEach(x=>message+=encodeURIComponent(x.name+" x "+x.qty+" = ₹"+(x.price*x.qty))+"%0A");
+ message+="%0ASubtotal: ₹"+subtotal;
+ message+="%0AParcel charges ("+parcels+"): ₹"+(parcels*15);
+ message+="%0A*TOTAL: ₹"+total+"*";
+ if(instructions)message+="%0A%0A*Instructions:* "+encodeURIComponent(instructions);
+ message+="%0A%0APlease confirm availability and order.";
+ window.open("https://wa.me/917026202662?text="+message,"_blank");
+});
+renderMenu();
+updateCart();
+</script>
+</body>
+</html>
