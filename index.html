@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nithya Parathas & Foods | Homemade Punjabi Food</title>
+<meta name="description" content="Fresh homemade Punjabi and Rajasthani vegetarian food. Order parathas, meals, sabjis and monthly tiffin from Nithya Parathas & Foods.">
+<style>
+:root {
+  --red:#8b2525;
+  --dark:#481b18;
+  --orange:#e58a28;
+  --cream:#fff8e9;
+  --yellow:#ffe9ad;
+  --green:#39734a;
+  --white:#fff;
+  --shadow:0 5px 20px #54251b12;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--cream);
+  color:#38251f;
+  line-height:1.6;
+}
+header{
+  background:var(--white);
+  padding:14px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  box-shadow:var(--shadow);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo{font-size:21px;font-weight:800;color:var(--red)}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:var(--dark);text-decoration:none;font-weight:600;font-size:14px}
+.hero{
+  padding:75px 7%;
+  text-align:center;
+  background:linear-gradient(135deg,#fff0c9,#fff9ec);
+}
+.hero h1{font-size:clamp(32px,6vw,55px);color:var(--red);margin:0 0 10px}
+.hero p{font-size:18px;max-width:650px;margin:10px auto}
+.tagline{color:var(--green);font-weight:700}
+.btn{
+  display:inline-block;
+  border:0;
+  border-radius:25px;
+  padding:12px 22px;
+  margin:8px 5px;
+  background:var(--red);
+  color:white;
+  font-weight:700;
+  text-decoration:none;
+  cursor:pointer;
+}
+.btn.orange{background:var(--orange);color:#321b12}
+section{padding:48px 6%;max-width:1200px;margin:auto}
+h2{text-align:center;color:var(--red);font-size:30px;margin:0 0 10px}
+.subtitle{text-align:center;margin:0 auto 28px;max-width:700px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+}
+.card{
+  background:white;
+  border-radius:17px;
+  padding:20px;
+  box-shadow:var(--shadow);
+  border:1px solid #f4e4ca;
+}
+.card h3{color:var(--red);margin-top:0}
+.price{font-weight:800;color:var(--green)}
+.small{font-size:13px;color:#74645c}
+.menu-tools{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin:20px 0;
+}
+input,select,textarea{
+  padding:11px;
+  border:1px solid #d9c7ac;
+  border-radius:9px;
+  font:inherit;
+  max-width:100%;
+}
+.menu-item{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.menu-item h3{margin:0}
+.menu-item button{align-self:flex-start}
+.menu-item select{width:100%}
+.green-box{
+  background:#edf6e9;
+  border-left:5px solid var(--green);
+  border-radius:12px;
+  padding:18px;
+  margin-top:20px;
+}
+.tiffin-card{border-top:5px solid var(--orange)}
+.tiffin-price{font-size:27px;color:var(--green);font-weight:800}
+ul{padding-left:20px}
+footer{
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+}
+footer a{color:#ffe4a6}
+.cartbar{
+  position:fixed;
+  bottom:12px;
+  right:12px;
+  z-index:20;
+  background:var(--red);
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:13px 20px;
+  font-weight:700;
+  box-shadow:0 4px 15px #0003;
+  cursor:pointer;
+}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:30;
+  background:#0009;
+  padding:15px;
+  overflow:auto;
+}
+.modal-content{
+  background:white;
+  max-width:520px;
+  margin:25px auto;
+  padding:22px;
+  border-radius:17px;
+}
+.cart-line{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid #eee;
+  padding:9px 0;
+}
+.remove{color:var(--red);border:0;background:none;cursor:pointer}
+.hidden{display:none!important}
+@media(max-width:600px){
+  header{justify-content:center}
+  nav{justify-content:center}
+  section{padding:35px 5%}
+  .hero{padding:55px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🥘 Nithya Parathas & Foods</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#tiffin">Tiffin Plans</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <div class="tagline">Authentic Punjabi Homemade Food</div>
+  <h1>Food That Feels Like Home.</h1>
+  <p>Enjoy fresh, delicious homemade Punjabi and Rajasthani-style vegetarian food, prepared with care and served with love.</p>
+  <a class="btn" href="#menu">Explore Our Menu</a>
+  <a class="btn orange" href="#tiffin">View Tiffin Plans</a>
+</div>
+
+<section id="menu">
+  <h2>Our Menu</h2>
+  <p class="subtitle">Choose your favourites and add them to your order.</p>
+  <div class="menu-tools">
+    <input id="search" type="search" placeholder="Search food..." oninput="renderMenu()">
+    <select id="filter" onchange="renderMenu()">
+      <option value="All">All Categories</option>
+      <option value="Parathas">Parathas</option>
+      <option value="Thalis">Thalis & Meals</option>
+      <option value="Gravy & Sabji">Gravy & Sabji</option>
+      <option value="Snacks">Snacks</option>
+      <option value="Extras">Extras</option>
+    </select>
+  </div>
+  <div class="grid" id="menuGrid"></div>
+  <div class="green-box">
+    <strong>Our special touch:</strong> Every paratha comes with complimentary pickle and homemade chutney.
+    Add cheese to your paratha for ₹30.
+  </div>
+  <p class="small">Parcel charge: ₹10 per parcel. Prices are in Indian Rupees.</p>
+</section>
+
+<section id="tiffin">
+  <h2>Monthly Tiffin Plans</h2>
+  <p class="subtitle">Homemade everyday meals for your daily comfort.</p>
+  <div class="grid">
+    <div class="card tiffin-card">
+      <h3>Lunch Tiffin</h3>
+      <div class="tiffin-price">₹3,000 <span class="small">/ month</span></div>
+      <ul>
+        <li>Daily lunch</li>
+        <li>Lunch served at the hotel</li>
+        <li>Fresh homemade food</li>
+      </ul>
+      <button class="btn" onclick="addTiffin('Lunch Tiffin',3000)">Select Plan</button>
+    </div>
+    <div class="card tiffin-card">
+      <h3>Dinner Tiffin</h3>
+      <div class="tiffin-price">₹3,300 <span class="small">/ month</span></div>
+      <ul>
+        <li>Daily dinner</li>
+        <li>Home delivery included</li>
+        <li>Fresh homemade food</li>
+      </ul>
+      <button class="btn" onclick="addTiffin('Dinner Tiffin',3300)">Select Plan</button>
+    </div>
+    <div class="card tiffin-card">
+      <h3>Lunch + Dinner Tiffin</h3>
+      <div class="tiffin-price">₹5,500 <span class="small">/ month</span></div>
+      <ul>
+        <li>Daily lunch at the hotel</li>
+        <li>Daily dinner with home delivery</li>
+        <li>Combined monthly plan</li>
+      </ul>
+      <button class="btn" onclick="addTiffin('Lunch + Dinner Tiffin',5500)">Select Plan</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:25px">
+    <h3 style="text-align:center">Daily Tiffin Menu</h3>
+    <p class="small" style="text-align:center">Our daily dishes include a variety of homemade favourites. Items may vary by day and season.</p>
+    <div class="grid">
+      <div>
+        <h3>Dal, Gravies & Sabji</h3>
+        <ul>
+          <li>Yellow Dal</li>
+          <li>Moong Dal</li>
+          <li>Toor Dal</li>
+          <li>Mixed Dal</li>
+          <li>Dal Palak</li>
+          <li>Rajma</li>
+          <li>Dal Makhani</li>
+          <li>Kadhi Pakoda</li>
+          <li>Lobiya Dal</li>
+          <li>Aloo Soya Badi</li>
+          <li>Aloo Palak</li>
+          <li>Paneer Bhurji</li>
+          <li>Paneer Butter Masala</li>
+          <li>Aloo Matar</li>
+          <li>Paneer Shimla Mirch</li>
+          <li>Aloo Gobi</li>
+          <li>Bhindi</li>
+          <li>Mix Veg</li>
+          <li>Cabbage</li>
+          <li>Aloo Methi</li>
+          <li>Aloo Shimla Mirch</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Seasonal Specials</h3>
+        <ul>
+          <li>Gajar Matar</li>
+          <li>Sarson Ka Saag</li>
+          <li>Lauki Kofta</li>
+          <li>Besan Gatta</li>
+          <li>Dal Bati Churma</li>
+        </ul>
+        <h3>Rice & One-Pot Meals</h3>
+        <ul>
+          <li>Steamed Rice</li>
+          <li>Jeera Rice</li>
+          <li>Tomato Rice</li>
+          <li>Veg Pulao</li>
+          <li>Khichdi</li>
+          <li>Fried Rice</li>
+        </ul>
+        <h3>Sweets</h3>
+        <ul>
+          <li>Kheer</li>
+          <li>Sooji Halwa</li>
+          <li>Jalebi</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>Homemade With Love</h2>
+  <p class="subtitle">We believe good food should feel comforting, fresh and full of flavour.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>🌿 Fresh & Hygienic</h3>
+      <p>Food prepared with care, cleanliness and quality ingredients.</p>
+    </div>
+    <div class="card">
+      <h3>🧀 Homemade Paneer</h3>
+      <p>We use homemade paneer for stuffing and sabji, prepared with pure ingredients and lots of care.</p>
+    </div>
+    <div class="card">
+      <h3>❤️ Made With Care</h3>
+      <p>Homemade Punjabi and Rajasthani-style vegetarian food for everyday meals and special cravings.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact & Pre-Orders</h2>
+  <p class="subtitle">Have a question or want to place an order? Contact us on WhatsApp.</p>
+  <div class="card" style="text-align:center">
+    <h3>Nithya Parathas & Foods</h3>
+    <p>📞 7026202662</p>
+    <a class="btn" href="https://wa.me/917026202662" target="_blank">Chat on WhatsApp</a>
+    <p class="small">Pre-orders and delivery available.</p>
+  </div>
+</section>
+
+<footer>
+  <h3>Nithya Parathas & Foods</h3>
+  <p>Food That Feels Like Home.</p>
+  <p>Authentic Punjabi Homemade Food</p>
+  <p>WhatsApp: <a href="https://wa.me/917026202662">7026202662</a></p>
+  <p class="small" style="color:#f6dfc4">© 2027 Nithya Parathas & Foods</p>
+</footer>
+
+<button class="cartbar" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+
+<div class="modal" id="cartModal">
+  <div class="modal-content">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="font-size:24px">Your Order</h2>
+      <button class="remove" onclick="closeCart()">✕ Close</button>
+    </div>
+    <div id="cartItems"></div>
+    <hr>
+    <label for="parcelCount"><strong>Number of parcels (₹10 each)</strong></label>
+    <input id="parcelCount" type="number" min="0" value="1" style="width:100%;margin:8px 0" oninput="updateCart()">
+    <h3 id="cartTotal">Total: ₹0</h3>
+    <hr>
+    <h3>Your Details</h3>
+    <input id="customerName" placeholder="Your name" style="width:100%;margin:5px 0">
+    <input id="customerPhone" placeholder="Your phone number" type="tel" style="width:100%;margin:5px 0">
+    <textarea id="customerAddress" placeholder="Delivery address (if required)" rows="3" style="width:100%;margin:5px 0"></textarea>
+    <textarea id="customerNote" placeholder="Any special instructions? (optional)" rows="2" style="width:100%;margin:5px 0"></textarea>
+    <button class="btn" style="width:100%" onclick="sendOrder()">Send Order on WhatsApp</button>
+    <p class="small">Your order details will be sent to Nithya Parathas & Foods on WhatsApp.</p>
+  </div>
+</div>
+
+<script>
+const menu = [
+  {cat:"Parathas",name:"Aloo Paratha",price:120,extra:80,full:true},
+  {cat:"Parathas",name:"Gobi Paratha",price:120,extra:80,full:true},
+  {cat:"Parathas",name:"Aloo Onion Paratha",price:130,extra:90,full:true},
+  {cat:"Parathas",name:"Mix Veg Paratha",price:130,extra:90,full:true},
+  {cat:"Parathas",name:"Paneer Paratha",price:140,extra:110,full:true},
+  {cat:"Parathas",name:"Paneer Onion Paratha",price:140,extra:110,full:true},
+
+  {cat:"Thalis",name:"Dal + Rice",price:120,extra:90,full:true},
+  {cat:"Thalis",name:"Chole + Rice",price:130,extra:90,full:true},
+  {cat:"Thalis",name:"Rajma + Rice",price:130,extra:90,full:true},
+  {cat:"Thalis",name:"Kadhi Pakoda + Rice",price:130,extra:90,full:true},
+  {cat:"Thalis",name:"Dal Makhani + Rice",price:130,extra:90,full:true},
+  {cat:"Thalis",name:"Dal + 1 Sabji + 2 Roti + Rice",price:130,extra:90,full:true},
+  {cat:"Thalis",name:"Dal + Paneer Bhurji + 2 Roti + Rice",price:150,extra:110,full:true},
+  {cat:"Thalis",name:"Dal + Paneer Gravy + 2 Roti + Rice",price:160,extra:110,full:true},
+
+  {cat:"Gravy & Sabji",name:"Paneer Bhurji",full:250,half:140},
+  {cat:"Gravy & Sabji",name:"Dal Makhani",full:220,half:90},
+  {cat:"Gravy & Sabji",name:"Dal Tadka",full:190,half:80},
+  {cat:"Gravy & Sabji",name:"Dal",full:170,half:80},
+  {cat:"Gravy & Sabji",name:"Rajma",full:180,half:80},
+  {cat:"Gravy & Sabji",name:"Chole",full:180,half:80},
+  {cat:"Gravy & Sabji",name:"Kadhi Pakoda",full:190,half:80},
+  {cat:"Gravy & Sabji",name:"Dry Sabji",full:180,half:80},
+  {cat:"Gravy & Sabji",name:"Besan Gatta Sabzi",full:230,half:120},
+  {cat:"Gravy & Sabji",name:"Lauki Kofta",full:230,half:120},
+
+  {cat:"Snacks",name:"Delhi Tikki Chaat",price:90},
+  {cat:"Snacks",name:"Pao Bhaji",price:100},
+  {cat:"Snacks",name:"French Fries",price:100},
+
+  {cat:"Extras",name:"Tawa Roti",price:20},
+  {cat:"Extras",name:"Plain Paratha",price:40},
+  {cat:"Extras",name:"Butter",price:12},
+  {cat:"Extras",name:"Curd",price:15}
+];
+
+let cart = [];
+
+function renderMenu(){
+  const q=document.getElementById("search").value.toLowerCase();
+  const f=document.getElementById("filter").value;
+  const grid=document.getElementById("menuGrid");
+  grid.innerHTML="";
+  menu.forEach((item,index)=>{
+    if((f==="All"||item.cat===f) && item.name.toLowerCase().includes(q)){
+      let options="";
+      if(item.full===true){
+        options=`<select id="option-${index}">
+          <option value="regular">Regular - ₹${item.price}</option>
+          <option value="extra">Extra serving - ₹${item.extra}</option>
+        </select>`;
+        if(item.cat==="Parathas"){
+          options+=`<label class="small"><input type="checkbox" id="cheese-${index}"> Add cheese (+₹30)</label>`;
+        }
+      }else if(typeof item.full==="number"){
+        options=`<select id="option-${index}">
+          <option value="full">Full (600g) - ₹${item.full}</option>
+          <option value="half">Half (250g) - ₹${item.half}</option>
+        </select>`;
+      }
+      grid.innerHTML+=`
+        <div class="card menu-item">
+          <div class="small">${item.cat}</div>
+          <h3>${item.name}</h3>
+          <div class="price">${item.price!==undefined?"₹"+item.price:
+            item.full===true?"₹"+item.price+" onwards":
+            "Full ₹"+item.full+" / Half ₹"+item.half}</div>
+          ${options}
+          <button class="btn" onclick="addMenu(${index})">Add to Order</button>
+        </div>`;
+    }
+  });
+  if(!grid.innerHTML)grid.innerHTML="<p>No matching items found.</p>";
+}
+
+function addMenu(index){
+  const item=menu[index];
+  let price=item.price||0;
+  let detail="";
+  if(item.full===true){
+    const option=document.getElementById("option-"+index).value;
+    if(option==="extra"){price=item.extra;detail="Extra serving";}
+    else detail="Regular";
+    if(item.cat==="Parathas" && document.getElementById("cheese-"+index)?.checked){
+      price+=30;
+      detail+=" + Cheese";
+    }
+  }else if(typeof item.full==="number"){
+    const option=document.getElementById("option-"+index).value;
+    if(option==="full"){price=item.full;detail="Full 600g";}
+    else{price=item.half;detail="Half 250g";}
+  }
+  cart.push({name:item.name,detail,price,qty:1,type:"food"});
+  updateCart();
+}
+
+function addTiffin(name,price){
+  cart.push({name,detail:"Monthly plan",price,qty:1,type:"tiffin"});
+  updateCart();
+  openCart();
+}
+
+function updateCart(){
+  const box=document.getElementById("cartItems");
+  box.innerHTML="";
+  let subtotal=0;
+  cart.forEach((item,i)=>{
+    subtotal+=item.price*item.qty;
+    box.innerHTML+=`
+      <div class="cart-line">
+        <div>
+          <strong>${item.name}</strong><br>
+          <span class="small">${item.detail} · ₹${item.price}</span><br>
+          <button class="remove" onclick="changeQty(${i},-1)">−</button>
+          ${item.qty}
+          <button class="remove" onclick="changeQty(${i},1)">+</button>
+        </div>
+        <div>
+          <strong>₹${item.price*item.qty}</strong><br>
+          <button class="remove" onclick="removeItem(${i})">Remove</button>
+        </div>
+      </div>`;
+  });
+  const parcels=Math.max(0,Number(document.getElementById("parcelCount").value)||0);
+  const hasFood=cart.some(x=>x.type==="food");
+  const parcelCharge=hasFood?parcels*10:0;
+  const total=subtotal+parcelCharge;
+  document.getElementById("cartTotal").innerText=
+    `Subtotal: ₹${subtotal} | Parcel: ₹${parcelCharge} | Total: ₹${total}`;
+  document.getElementById("cartCount").innerText=
+    cart.reduce((sum,item)=>sum+item.qty,0);
+}
+
+function changeQty(i,amount){
+  cart[i].qty+=amount;
+  if(cart[i].qty<=0)cart.splice(i,1);
+  updateCart();
+}
+function removeItem(i){
+  cart.splice(i,1);
+  updateCart();
+}
+function openCart(){
+  document.getElementById("cartModal").style.display="block";
+  updateCart();
+}
+function closeCart(){
+  document.getElementById("cartModal").style.display="none";
+}
+
+function sendOrder(){
+  if(cart.length===0){alert("Please add something to your order first.");return;}
+  const name=document.getElementById("customerName").value.trim();
+  const phone=document.getElementById("customerPhone").value.trim();
+  const address=document.getElementById("customerAddress").value.trim();
+  const note=document.getElementById("customerNote").value.trim();
+
+  if(!name||!phone){
+    alert("Please enter your name and phone number.");
+    return;
+  }
+
+  const subtotal=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+  const parcels=Math.max(0,Number(document.getElementById("parcelCount").value)||0);
+  const hasFood=cart.some(x=>x.type==="food");
+  const parcelCharge=hasFood?parcels*10:0;
+  const total=subtotal+parcelCharge;
+
+  const lines=[
+    "NEW ORDER - NITHYA PARATHAS & FOODS",
+    "",
+    "Customer: "+name,
+    "Phone: "+phone,
+    "",
+    "ORDER DETAILS:"
+  ];
+
+  cart.forEach(item=>{
+    lines.push(
+      item.name+" ("+item.detail+") x "+item.qty+
+      " = Rs. "+(item.price*item.qty)
+    );
+  });
+
+  lines.push("");
+  lines.push("Subtotal: Rs. "+subtotal);
+  lines.push("Parcel charge: Rs. "+parcelCharge);
+  lines.push("TOTAL: Rs. "+total);
+  lines.push("");
+  lines.push("Address: "+(address||"Not provided"));
+  lines.push("Special instructions: "+(note||"None"));
+  lines.push("");
+  lines.push("Please confirm my order. Thank you!");
+
+  const message=lines.join("\n");
+  const whatsappURL="https://wa.me/917026202662?text="+encodeURIComponent(message);
+  window.location.href=whatsappURL;
+}
+
+renderMenu();
+updateCart();
+</script>
+</body>
+</html>
